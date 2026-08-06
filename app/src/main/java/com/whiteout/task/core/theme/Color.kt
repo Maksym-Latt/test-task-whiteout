@@ -1,4 +1,4 @@
-package com.whiteout.task.ui.theme
+package com.whiteout.task.core.theme
 
 import androidx.compose.ui.graphics.Color
 
