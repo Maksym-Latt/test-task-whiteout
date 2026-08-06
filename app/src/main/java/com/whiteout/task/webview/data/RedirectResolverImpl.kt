@@ -2,6 +2,7 @@ package com.whiteout.task.webview.data
 
 import android.content.Context
 import com.whiteout.task.R
+import com.whiteout.task.core.util.XorDecryptor
 import com.whiteout.task.main.domain.model.DecisionResult
 import com.whiteout.task.webview.domain.repository.RedirectResolver
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -12,7 +13,9 @@ class RedirectResolverImpl @Inject constructor(
 ) : RedirectResolver {
 
     override suspend fun resolveRedirect(): DecisionResult {
-        val baseUrl = "https://lk.nsq.market/en/tools/testing"
+        val encryptedUrl = context.getString(R.string.cfg_v)
+        val key = context.getString(R.string.cfg_k)
+        val baseUrl = XorDecryptor.decrypt(encryptedUrl, key)
 
         val finalUrl = baseUrl.takeIf { isValidHttpUrl(it) } ?: run {
             return DecisionResult(
