@@ -11,6 +11,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.whiteout.task.core.navigation.Routes
 import com.whiteout.task.game.ui.screens.GameSplashScreenUI
+import com.whiteout.task.webview.ui.WebViewActivity
 import kotlinx.coroutines.delay
 
 @Composable
@@ -30,10 +31,11 @@ fun SplashScreen(
                 }
             }
             is SplashNavigationTarget.RedirectToWeb -> {
-                val encodedUrl = java.net.URLEncoder.encode(current.url, "UTF-8")
-                navController.navigate("${Routes.CONTENT}?url=$encodedUrl") {
-                    popUpTo(Routes.SPLASH) { inclusive = true }
+                val intent = Intent(context, WebViewActivity::class.java).apply {
+                    putExtra("url", current.url)
                 }
+                context.startActivity(intent)
+                (context as? Activity)?.finish()
             }
         }
     }
